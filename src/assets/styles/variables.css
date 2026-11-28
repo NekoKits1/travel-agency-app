@@ -1,19 +1,22 @@
-/* Charte graphique : Coastal (frais, calme, fiable)
+/* Charte graphique : Sunset (chaleureux, vivant, aventureux)
    Seul fichier où les couleurs et polices sont définies. */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
 :root {
   /* Couleurs */
-  --color-primary: #0e5e6f;
-  --color-primary-dark: #0a4753;
-  --color-accent: #f4a259;
-  --color-accent-dark: #e08a3c;
-  --color-background: #f8f6f1;
+  --color-primary: #e4572e;
+  --color-primary-dark: #c4431f;
+  --color-accent: #f3a712;
+  --color-accent-dark: #d48f0a;
+  --color-navy: #29335c;
+  --color-button: #29335c;
+  --color-button-dark: #1d2547;
+  --color-background: #fff8f0;
   --color-surface: #ffffff;
-  --color-text: #1e2a32;
-  --color-text-muted: #5b6b74;
-  --color-border: #dcd8cf;
+  --color-text: #29335c;
+  --color-text-muted: #5f6786;
+  --color-border: #eadfce;
   --color-white: #ffffff;
   --color-danger: #b3261e;
   --color-danger-dark: #8c1d18;
@@ -23,12 +26,12 @@
   --status-pending-text: #633806;
   --status-confirmed-bg: #eaf3de;
   --status-confirmed-text: #27500a;
-  --status-cancelled-bg: #fceaea;
+  --status-cancelled-bg: #fcebeb;
   --status-cancelled-text: #791f1f;
 
   /* Polices */
-  --font-title: 'Poppins', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --font-title: 'Playfair Display', Georgia, serif;
+  --font-body: 'Lato', system-ui, sans-serif;
 
   /* Tailles de texte */
   --text-sm: 0.875rem;
@@ -46,10 +49,10 @@
   --space-2xl: 4rem;
 
   /* Forme */
-  --radius: 12px;
-  --radius-sm: 8px;
-  --shadow: 0 2px 8px rgba(30, 42, 50, 0.08);
-  --shadow-hover: 0 6px 18px rgba(30, 42, 50, 0.14);
+  --radius: 8px;
+  --radius-sm: 6px;
+  --shadow: 0 2px 8px rgba(41, 51, 92, 0.1);
+  --shadow-hover: 0 6px 18px rgba(41, 51, 92, 0.18);
 
   /* Mise en page */
   --container-width: 1120px;
