@@ -28,7 +28,7 @@ h2 { font-size: var(--text-xl); }
 h3 { font-size: var(--text-lg); }
 
 a {
-  color: var(--color-primary);
+  color: var(--color-button);
   text-decoration: none;
 }
 
@@ -82,18 +82,18 @@ img {
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .btn--primary {
-  background: var(--color-primary);
+  background: var(--color-button);
   color: var(--color-white);
 }
-.btn--primary:hover:not(:disabled) { background: var(--color-primary-dark); }
+.btn--primary:hover:not(:disabled) { background: var(--color-button-dark); }
 
 .btn--secondary {
   background: transparent;
-  color: var(--color-primary);
-  border-color: var(--color-primary);
+  color: var(--color-button);
+  border-color: var(--color-button);
 }
 .btn--secondary:hover:not(:disabled) {
-  background: var(--color-primary);
+  background: var(--color-button);
   color: var(--color-white);
 }
 
@@ -136,7 +136,7 @@ img {
 .form-field input:focus,
 .form-field select:focus,
 .form-field textarea:focus {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-button);
   outline-offset: 1px;
 }
 
@@ -185,7 +185,7 @@ img {
 }
 
 .admin-table th {
-  background: var(--color-primary);
+  background: var(--color-button);
   color: var(--color-white);
   font-family: var(--font-title);
   font-weight: 500;
