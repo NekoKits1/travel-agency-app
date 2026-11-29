@@ -3,13 +3,13 @@
 import {SEED_BOOKINGS, SEED_TRIPS} from '@/data/seed.js'
 import {generateId} from '@/utils/generateId.js'
 
-//------- Shared values (README, section 5.1)
+// Shared values (README, section 5.1)
 export const STORAGE_KEYS = { TRIPS: 'ta_trips', BOOKINGS: 'ta_bookings', SESSION: 'ta_session' }
 export const CATEGORIES = ['beach', 'city', 'mountain', 'adventure', 'culture']
 export const BOOKING_STATUS = { PENDING: 'pending', CONFIRMED: 'confirmed', CANCELLED: 'cancelled' }
 export const ADMIN_CREDENTIALS = { username: 'admin', password: 'admin123' } // demo only
 
-//-------Internal tools, just use by this file
+//Internal tools, just use by this file
 
 //Read a list from the LocalStorage of our browser, and make the translation between it and the app
 //txt -> list
@@ -41,7 +41,7 @@ export function getTrips(){
 }
 
 export function getTripById(id) {
-  return getTrips().find((trip) => trip.id = id) || null
+  return getTrips().find((trip) => trip.id === id) || null
 }
 
 // Adds the trip, or replaces it if a trip with the same id already exists.(CRUD)
