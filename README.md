@@ -178,6 +178,9 @@ ADMIN_CREDENTIALS = { username: 'admin', password: 'admin123' } // demo only
 | `bookingDate`  | `"YYYY-MM-DD"`                       | `"2026-11-20"`         |
 | `status`       | one of `BOOKING_STATUS`              | `"pending"`            |
 
+These values are exported by `services/storage.js`: `import { BOOKING_STATUS } from '@/services/storage.js'`.
+The sample data is in `data/seed.js`: `SEED_TRIPS` (10 trips) and `SEED_BOOKINGS` (6 bookings).
+
 ### 5.2 Shared functions — `services/storage.js`
 
 ⚠️ Nobody uses `localStorage` directly: always go through these.
@@ -373,17 +376,8 @@ The routes are in `src/router/index.js` (Audrey). `App.vue` shows the current pa
 - _Missing script_ → check the spelling (`npm run build`, not `built`) and that you are in the project folder.
 - Any other error: copy the full message in the group before changing anything.
 
+## storage.js is ready
 
-## By waiting for the real storage.js...
-```
-// TEMPORARY — when issue #2 is merged, replace this list with:
-// import { getTrips } from '@/services/storage.js'
-const trips = [
-  {
-    id: 'trip-001', title: '7 days in Lisbon', destination: 'Lisbon', country: 'Portugal',
-    category: 'city', price: 890, durationDays: 7, startDate: '2027-04-10', endDate: '2027-04-17',
-    placesAvailable: 12, image: '/images/lisbon.jpg', description: 'Discover Lisbon…',
-  },
-  // + 2 or 3 more trips in the same format (other categories, prices, dates) to test the filters
-]
-```
+Replace your temporary list with the real data:
+`import { getTrips } from '@/services/storage.js'` → `const trips = getTrips()`
+Cancelling a booking with `updateBookingStatus()` gives the places back automatically: never change `placesAvailable` yourself.
