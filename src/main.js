@@ -1,3 +1,4 @@
+import '@/services/storage.js' // fills localStorage with the sample data on the first visit
 import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router'
