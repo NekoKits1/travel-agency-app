@@ -68,7 +68,7 @@ const topDestination = computed(() => {
       </article>
       <article class="stat-card">
         <p class="stat-card__label">Revenue (confirmed)</p>
-        <p class="stat-card__value">{{ totalRevenue.toLocaleString('fr-FR') }} €</p>
+        <p class="stat-card__value">{{ formatPrice(totalRevenue) }}</p>
       </article>
       <article class="stat-card">
         <p class="stat-card__label">Top destination</p>
