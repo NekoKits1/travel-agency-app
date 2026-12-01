@@ -1,43 +1,33 @@
 <script setup>
 // AdminDashboardPage.vue — Nancy · checked by Wissem
 import { computed } from 'vue'
+import { BOOKING_STATUS, getBookings, getTrips } from '@/services/storage.js'
+import { formatPrice } from '@/utils/formatPrice.js'
 
-// PROVISOIRE : à remplacer par getTrips() et getBookings() de services/storage.js
-const trips = [
-  { id: 'trip-001', destination: 'Lisbon' },
-  { id: 'trip-002', destination: 'Santorini' },
-  { id: 'trip-003', destination: 'Chamonix' },
-]
-
-const bookings = [
-  { id: 'booking-1', tripId: 'trip-001', travellers: 2, totalPrice: 1780, status: 'confirmed' },
-  { id: 'booking-2', tripId: 'trip-002', travellers: 1, totalPrice: 1250, status: 'confirmed' },
-  { id: 'booking-3', tripId: 'trip-003', travellers: 1, totalPrice: 980, status: 'pending' },
-  { id: 'booking-4', tripId: 'trip-001', travellers: 1, totalPrice: 890, status: 'cancelled' },
-  { id: 'booking-5', tripId: 'trip-003', travellers: 2, totalPrice: 1960, status: 'confirmed' },
-]
+const trips = getTrips()
+const bookings = getBookings()
 
 function countByStatus(status) {
   return bookings.filter((booking) => booking.status === status).length
 }
 
 const totalBookings = computed(() => bookings.length)
-const pendingCount = computed(() => countByStatus('pending'))
-const confirmedCount = computed(() => countByStatus('confirmed'))
-const cancelledCount = computed(() => countByStatus('cancelled'))
+const pendingCount = computed(() => countByStatus(BOOKING_STATUS.PENDING))
+const confirmedCount = computed(() => countByStatus(BOOKING_STATUS.CONFIRMED))
+const cancelledCount = computed(() => countByStatus(BOOKING_STATUS.CANCELLED))
 
 // Revenu = somme des prix des réservations confirmées uniquement
 const totalRevenue = computed(() =>
   bookings
-    .filter((booking) => booking.status === 'confirmed')
+    .filter((booking) => booking.status === BOOKING_STATUS.CONFIRMED)
     .reduce((sum, booking) => sum + booking.totalPrice, 0),
 )
 
-// Nombre de réservations (hors annulées) par destination, ex. { Lisbon: 1, Chamonix: 2 }
+// Réservations (hors annulées) par destination, ex. { Lisbon: 1, Chamonix: 2 }
 const bookingsByDestination = computed(() => {
   const result = {}
   for (const booking of bookings) {
-    if (booking.status === 'cancelled') continue
+    if (booking.status === BOOKING_STATUS.CANCELLED) continue
     const trip = trips.find((item) => item.id === booking.tripId)
     const destination = trip ? trip.destination : 'Unknown'
     result[destination] = (result[destination] || 0) + 1
