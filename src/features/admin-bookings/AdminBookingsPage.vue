@@ -75,18 +75,25 @@ function cancelBooking(id) {
             </span>
           </td>
           <td>
-            <BaseButton
-              v-if="booking.status === BOOKING_STATUS.PENDING"
-              label="Confirm"
-              variant="secondary"
-              @click="confirmBooking(booking.id)"
-            />
-            <BaseButton
-              v-if="booking.status !== BOOKING_STATUS.CANCELLED"
-              label="Cancel"
-              variant="danger"
-              @click="cancelBooking(booking.id)"
-            />
+            <div
+              class="admin-bookings__actions"
+              :class="{
+                'admin-bookings__actions--cancel-only': booking.status === BOOKING_STATUS.CONFIRMED,
+              }"
+            >
+              <BaseButton
+                v-if="booking.status === BOOKING_STATUS.PENDING"
+                label="Confirm"
+                variant="secondary"
+                @click="confirmBooking(booking.id)"
+              />
+              <BaseButton
+                v-if="booking.status !== BOOKING_STATUS.CANCELLED"
+                label="Cancel"
+                variant="danger"
+                @click="cancelBooking(booking.id)"
+              />
+            </div>
           </td>
         </tr>
       </tbody>
@@ -98,5 +105,16 @@ function cancelBooking(id) {
 .admin-bookings__filter {
   max-width: 20rem;
   margin-bottom: var(--space-lg);
+}
+
+.admin-bookings__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.admin-bookings__actions--cancel-only {
+  justify-content: flex-end;
 }
 </style>
