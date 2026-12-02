@@ -1,3 +1,4 @@
+import { isAdminLoggedIn } from '@/services/storage.js'
 import { createRouter, createWebHistory } from 'vue-router'
 
 // One line per page. Path = the URL, name = the shared nickname of the page (README, section 6).
@@ -52,4 +53,13 @@ const router = createRouter({
   ],
 })
 
+// Admin protection: every admin page except the login needs the admin to be logged in
+router.beforeEach((to) => {
+  const isAdminPage = to.path.startsWith('/admin') && to.name !== 'admin-login'
+  if (isAdminPage && !isAdminLoggedIn()) {
+    return { name: 'admin-login' }
+  }
+})
+
 export default router
+

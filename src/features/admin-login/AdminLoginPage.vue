@@ -1,9 +1,9 @@
+// AdminLoginPage.vue — Audrey (issue #10) · checked by Nancy
+
 <script setup>
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
 import { loginAdmin, logoutAdmin, isAdminLoggedIn } from '@/services/storage.js'
 
-const router = useRouter()
 
 const username = ref('')
 const password = ref('')
@@ -13,8 +13,7 @@ const isLoggedIn = ref(isAdminLoggedIn()) // already logged in when the page ope
 function handleLogin() {
   if (loginAdmin(username.value, password.value)) {
     loginError.value = ''
-    isLoggedIn.value = true
-    router.push({ name: 'admin-trips' })
+    isLoggedIn.value = true //once logged, the page go directly toward the admin area
   } else {
     loginError.value = 'Wrong username or password.'
     password.value = '' // empty the password field
