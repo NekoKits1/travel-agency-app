@@ -1,40 +1,10 @@
 <script setup>
 // HomePage.vue — Nancy (issue #5) · checked by Wissem
-import { computed } from 'vue'
-import TripCard from '../../components/TripCard.vue'
+import TripCard from '@/components/TripCard.vue'
+import { getTrips } from '@/services/storage.js'
 
-// PROVISOIRE : à remplacer par getTrips() de services/storage.js quand il sera fusionné
-const trips = [
-  {
-    id: 'trip-001',
-    title: '7 days in Lisbon',
-    destination: 'Lisbon',
-    country: 'Portugal',
-    category: 'city',
-    price: 890,
-    image: '/images/lisbon.jpg',
-  },
-  {
-    id: 'trip-002',
-    title: '5 days in Santorini',
-    destination: 'Santorini',
-    country: 'Greece',
-    category: 'beach',
-    price: 1250,
-    image: '/images/santorini.jpg',
-  },
-  {
-    id: 'trip-003',
-    title: '6 days in the Alps',
-    destination: 'Chamonix',
-    country: 'France',
-    category: 'mountain',
-    price: 980,
-    image: '/images/alps.jpg',
-  },
-]
-
-const featuredTrips = computed(() => trips.slice(0, 6))
+// 6 voyages maximum à la une, lus depuis storage.js
+const featuredTrips = getTrips().slice(0, 6)
 </script>
 
 <template>
