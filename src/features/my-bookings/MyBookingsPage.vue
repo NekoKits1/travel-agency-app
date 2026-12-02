@@ -31,46 +31,147 @@ function getTripTitle(tripId) {
 </script>
 
 <template>
-  <h1>My bookings</h1>
+  <div class="page">
+    <div class="container">
 
-  <form @submit.prevent="findMyBookings">
-    <label for="email">Enter your email:</label>
+      <h1 class="page__title">My bookings</h1>
 
-    <input
-      id="email"
-      v-model="searchEmail"
-      type="email"
-      placeholder="example@email.com"
-      required
-    />
+      <!-- Search form -->
+      <div class="card search-card">
+        <form @submit.prevent="findMyBookings">
 
-    <button type="submit">Search</button>
-  </form>
+          <div class="form-field">
+            <label for="email">Enter your email:</label>
 
-  <div v-if="myBookings.length > 0">
-    <h2>My reservations</h2>
+            <input
+              id="email"
+              v-model="searchEmail"
+              type="email"
+              placeholder="example@email.com"
+              required
+            />
+          </div>
 
-    <div v-for="booking in myBookings" :key="booking.id">
-      <p>Customer: {{ booking.customerName }}</p>
-      <p>Trip: {{ getTripTitle(booking.tripId) }}</p>
-      <p>Travellers: {{ booking.travellers }}</p>
-      <p>Total price: {{ booking.totalPrice }} €</p>
-      <p>Status: {{ booking.status }}</p>
+          <button type="submit" class="btn btn--primary">
+            Search
+          </button>
 
-      <button
-        v-if="booking.status !== 'cancelled'"
-        @click="cancelMyBooking(booking.id)"
-      >
-        Cancel booking
-      </button>
+        </form>
+      </div>
 
-      <p v-else>
-        This booking has been cancelled.
-      </p>
+      <!-- Booking results -->
+      <div v-if="myBookings.length > 0">
+
+        <h2 class="section-title">My reservations</h2>
+
+        <div class="bookings-list">
+
+          <div
+            v-for="booking in myBookings"
+            :key="booking.id"
+            class="card booking-card"
+          >
+
+            <h3>{{ getTripTitle(booking.tripId) }}</h3>
+
+            <p>
+              <strong>Customer:</strong>
+              {{ booking.customerName }}
+            </p>
+
+            <p>
+              <strong>Travellers:</strong>
+              {{ booking.travellers }}
+            </p>
+
+            <p>
+              <strong>Total price:</strong>
+              {{ booking.totalPrice }} €
+            </p>
+
+            <p>
+              <strong>Status:</strong>
+
+              <span
+                :class="[
+                  'status-badge',
+                  `status-badge--${booking.status}`
+                ]"
+              >
+                {{ booking.status }}
+              </span>
+            </p>
+
+            <button
+              v-if="booking.status !== BOOKING_STATUS.CANCELLED"
+              class="btn btn--danger"
+              @click="cancelMyBooking(booking.id)"
+            >
+              Cancel booking
+            </button>
+
+            <p v-else class="cancelled-message">
+              This booking has been cancelled.
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- No results -->
+      <div v-else-if="searchEmail" class="empty-message">
+        No bookings found for this email.
+      </div>
+
     </div>
   </div>
-
-  <p v-else-if="searchEmail">
-    No bookings found for this email.
-  </p>
 </template>
+
+<style scoped>
+.search-card {
+  padding: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.search-card form {
+  max-width: 500px;
+}
+
+.section-title {
+  margin-bottom: var(--space-lg);
+}
+
+.bookings-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-lg);
+}
+
+.booking-card {
+  padding: var(--space-lg);
+}
+
+.booking-card p {
+  margin: var(--space-sm) 0;
+}
+
+.booking-card h3 {
+  margin-bottom: var(--space-md);
+}
+
+.booking-card .btn {
+  margin-top: var(--space-md);
+}
+
+.cancelled-message {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .booking-card {
+    padding: var(--space-md);
+  }
+}
+</style>

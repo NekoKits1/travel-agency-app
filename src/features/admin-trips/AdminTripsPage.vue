@@ -54,6 +54,11 @@ function openEditForm(trip) {
   isEditing.value = true
   tripForm.value = { ...trip }
   isFormOpen.value = true
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  })
 }
 
 // Save a new trip or update an existing one
@@ -68,128 +73,329 @@ function submitTripForm() {
 
 // Delete a trip
 function removeTrip(id) {
+  if (!confirm('Are you sure to detele this trip ?')) return
+
   deleteTrip(id)
   trips.value = getTrips()
 }
 </script>
 
 <template>
-  <h1>Manage trips</h1>
+  <div class="page">
+    <div class="container">
 
-  <button @click="openCreateForm">
-    Add a trip
-  </button>
+      <!-- Page title -->
+      <div class="page-header">
+        <h1 class="page__title">Manage trips</h1>
 
-  <!-- Trip form -->
-  <div v-if="isFormOpen">
-    <h2>{{ isEditing ? 'Edit trip' : 'Create a trip' }}</h2>
+        <button
+          class="btn btn--primary"
+          @click="openCreateForm"
+        >
+          + Add a trip
+        </button>
+      </div>
 
-    <form @submit.prevent="submitTripForm">
+      <!-- Trip form -->
+      <div v-if="isFormOpen" class="card trip-form-card">
 
-      <label for="title">Title:</label>
-      <input id="title" v-model="tripForm.title" required />
+        <h2>{{ isEditing ? 'Edit trip' : 'Create a trip' }}</h2>
 
-      <label for="destination">Destination:</label>
-      <input id="destination" v-model="tripForm.destination" required />
+        <form @submit.prevent="submitTripForm">
 
-      <label for="country">Country:</label>
-      <input id="country" v-model="tripForm.country" required />
+          <div class="form-grid">
 
-      <label for="category">Category:</label>
-      <input id="category" v-model="tripForm.category" required />
+            <div class="form-field">
+              <label for="title">Title:</label>
+              <input
+                id="title"
+                v-model="tripForm.title"
+                required
+              />
+            </div>
 
-      <label for="price">Price:</label>
-      <input
-        id="price"
-        v-model.number="tripForm.price"
-        type="number"
-        min="0"
-        required
-      />
+            <div class="form-field">
+              <label for="destination">Destination:</label>
+              <input
+                id="destination"
+                v-model="tripForm.destination"
+                required
+              />
+            </div>
 
-      <label for="durationDays">Duration (days):</label>
-      <input
-        id="durationDays"
-        v-model.number="tripForm.durationDays"
-        type="number"
-        min="1"
-        required
-      />
+            <div class="form-field">
+              <label for="country">Country:</label>
+              <input
+                id="country"
+                v-model="tripForm.country"
+                required
+              />
+            </div>
 
-      <label for="startDate">Start date:</label>
-      <input
-        id="startDate"
-        v-model="tripForm.startDate"
-        type="date"
-        required
-      />
+            <div class="form-field">
+              <label for="category">Category:</label>
+              <input
+                id="category"
+                v-model="tripForm.category"
+                required
+              />
+            </div>
 
-      <label for="endDate">End date:</label>
-      <input
-        id="endDate"
-        v-model="tripForm.endDate"
-        type="date"
-        required
-      />
+            <div class="form-field">
+              <label for="price">Price (€):</label>
+              <input
+                id="price"
+                v-model.number="tripForm.price"
+                type="number"
+                min="0"
+                required
+              />
+            </div>
 
-      <label for="placesAvailable">Available places:</label>
-      <input
-        id="placesAvailable"
-        v-model.number="tripForm.placesAvailable"
-        type="number"
-        min="0"
-        required
-      />
+            <div class="form-field">
+              <label for="durationDays">Duration (days):</label>
+              <input
+                id="durationDays"
+                v-model.number="tripForm.durationDays"
+                type="number"
+                min="1"
+                required
+              />
+            </div>
 
-      <label for="image">Image URL:</label>
-      <input
-        id="image"
-        v-model="tripForm.image"
-        type="url"
-      />
+            <div class="form-field">
+              <label for="startDate">Start date:</label>
+              <input
+                id="startDate"
+                v-model="tripForm.startDate"
+                type="date"
+                required
+              />
+            </div>
 
-      <label for="description">Description:</label>
-      <textarea
-        id="description"
-        v-model="tripForm.description"
-        required
-      ></textarea>
+            <div class="form-field">
+              <label for="endDate">End date:</label>
+              <input
+                id="endDate"
+                v-model="tripForm.endDate"
+                type="date"
+                required
+              />
+            </div>
 
-      <button type="submit">
-        {{ isEditing ? 'Save changes' : 'Create trip' }}
-      </button>
+            <div class="form-field">
+              <label for="placesAvailable">Available places:</label>
+              <input
+                id="placesAvailable"
+                v-model.number="tripForm.placesAvailable"
+                type="number"
+                min="0"
+                required
+              />
+            </div>
 
-      <button type="button" @click="isFormOpen = false">
-        Cancel
-      </button>
+            <div class="form-field">
+              <label for="image">Image URL:</label>
+              <input
+                id="image"
+                v-model="tripForm.image"
+                type="text"
+              />
+            </div>
 
-    </form>
-  </div>
+          </div>
 
-  <!-- Trips list -->
-  <div v-if="trips.length > 0">
-    <h2>Existing trips</h2>
+          <div class="form-field">
+            <label for="description">Description:</label>
+            <textarea
+              id="description"
+              v-model="tripForm.description"
+              rows="4"
+              required
+            ></textarea>
+          </div>
 
-    <div v-for="trip in trips" :key="trip.id">
-      <h3>{{ trip.title }}</h3>
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary">
+              {{ isEditing ? 'Save changes' : 'Create trip' }}
+            </button>
 
-      <p>Destination: {{ trip.destination }}, {{ trip.country }}</p>
-      <p>Category: {{ trip.category }}</p>
-      <p>Price: {{ trip.price }} €</p>
-      <p>Duration: {{ trip.durationDays }} days</p>
-      <p>Available places: {{ trip.placesAvailable }}</p>
+            <button
+              type="button"
+              class="btn btn--secondary"
+              @click="isFormOpen = false"
+            >
+              Cancel
+            </button>
+          </div>
 
-      <button @click="openEditForm(trip)">
-        Edit
-      </button>
+        </form>
+      </div>
 
-      <button @click="removeTrip(trip.id)">
-        Delete
-      </button>
+      <!-- Trips list -->
+      <div v-if="trips.length > 0">
+
+        <h2 class="section-title">Existing trips</h2>
+
+        <div class="trips-grid">
+
+          <div
+            v-for="trip in trips"
+            :key="trip.id"
+            class="card trip-card"
+          >
+
+            <img
+              v-if="trip.image"
+              :src="trip.image"
+              :alt="trip.title"
+              class="trip-image"
+            />
+
+            <div class="trip-content">
+
+              <h3>{{ trip.title }}</h3>
+
+              <p>
+                <strong>Destination:</strong>
+                {{ trip.destination }}, {{ trip.country }}
+              </p>
+
+              <p>
+                <strong>Category:</strong>
+                {{ trip.category }}
+              </p>
+
+              <p>
+                <strong>Price:</strong>
+                {{ trip.price }} €
+              </p>
+
+              <p>
+                <strong>Duration:</strong>
+                {{ trip.durationDays }} days
+              </p>
+
+              <p>
+                <strong>Available places:</strong>
+                {{ trip.placesAvailable }}
+              </p>
+
+              <div class="trip-actions">
+
+                <button
+                  class="btn btn--secondary"
+                  @click="openEditForm(trip)"
+                >
+                  Edit
+                </button>
+
+                <button
+                  class="btn btn--danger"
+                  @click="removeTrip(trip.id)"
+                >
+                  Delete
+                </button>
+
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div v-else class="empty-message">
+        No trips available.
+      </div>
+
     </div>
   </div>
-
-  <p v-else>
-    No trips available.
-  </p>
 </template>
+
+<style scoped>
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.page-header .page__title {
+  margin-bottom: 0;
+}
+
+.trip-form-card {
+  padding: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-lg);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.section-title {
+  margin-bottom: var(--space-lg);
+}
+
+.trips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-lg);
+}
+
+.trip-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.trip-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.trip-content {
+  padding: var(--space-lg);
+}
+
+.trip-content h3 {
+  margin-bottom: var(--space-md);
+}
+
+.trip-content p {
+  margin: var(--space-sm) 0;
+}
+
+.trip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+@media (max-width: 600px) {
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trip-content {
+    padding: var(--space-md);
+  }
+}
+</style>
