@@ -1,6 +1,7 @@
 <script setup>
 // AdminBookingsPage.vue — Wissem (issue #12) · checked by Audrey
 import { computed, ref } from 'vue'
+import BaseButton from '@/components/BaseButton.vue'
 import { BOOKING_STATUS, getBookings, getTrips, updateBookingStatus } from '@/services/storage.js'
 import { formatDate } from '@/utils/formatDate.js'
 import { formatPrice } from '@/utils/formatPrice.js'
@@ -27,21 +28,6 @@ function confirmBooking(id) {
 function cancelBooking(id) {
   updateBookingStatus(id, BOOKING_STATUS.CANCELLED)
   bookings.value = getBookings()
-}
-
-function setPendingBooking(id) {
-  updateBookingStatus(id, BOOKING_STATUS.PENDING)
-  bookings.value = getBookings()
-}
-
-function changeBookingStatus(id, status) {
-  if (status === BOOKING_STATUS.PENDING) {
-    setPendingBooking(id)
-  } else if (status === BOOKING_STATUS.CONFIRMED) {
-    confirmBooking(id)
-  } else if (status === BOOKING_STATUS.CANCELLED) {
-    cancelBooking(id)
-  }
 }
 </script>
 
@@ -73,7 +59,7 @@ function changeBookingStatus(id, status) {
           <th scope="col">Travellers</th>
           <th scope="col">Total</th>
           <th scope="col">Status</th>
-          <th scope="col">Change status</th>
+          <th scope="col">Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -89,15 +75,18 @@ function changeBookingStatus(id, status) {
             </span>
           </td>
           <td>
-            <select
-              :aria-label="`Status for ${booking.customerName}`"
-              :value="booking.status"
-              @change="changeBookingStatus(booking.id, $event.target.value)"
-            >
-              <option :value="BOOKING_STATUS.PENDING">Pending</option>
-              <option :value="BOOKING_STATUS.CONFIRMED">Confirmed</option>
-              <option :value="BOOKING_STATUS.CANCELLED">Cancelled</option>
-            </select>
+            <BaseButton
+              v-if="booking.status === BOOKING_STATUS.PENDING"
+              label="Confirm"
+              variant="secondary"
+              @click="confirmBooking(booking.id)"
+            />
+            <BaseButton
+              v-if="booking.status !== BOOKING_STATUS.CANCELLED"
+              label="Cancel"
+              variant="danger"
+              @click="cancelBooking(booking.id)"
+            />
           </td>
         </tr>
       </tbody>
