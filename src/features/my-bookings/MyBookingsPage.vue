@@ -28,6 +28,12 @@ function getTripTitle(tripId) {
   const trip = getTripById(tripId)
   return trip ? trip.title : 'Unknown trip'
 }
+
+// Get trip image
+function getTripImage(tripId) {
+  const trip = getTripById(tripId)
+  return trip ? trip.image : ''
+}
 </script>
 
 <template>
@@ -71,6 +77,34 @@ function getTripTitle(tripId) {
             :key="booking.id"
             class="card booking-card"
           >
+
+            <!-- Trip image -->
+            <div class="booking-image">
+              <img
+                v-if="getTripImage(booking.tripId)"
+                :src="getTripImage(booking.tripId)"
+                :alt="getTripTitle(booking.tripId)"
+                @error="(event) => {
+                  event.target.style.display = 'none'
+                  event.target.nextElementSibling.style.display = 'block'
+                }"
+              />
+
+              <p
+                v-if="!getTripImage(booking.tripId)"
+                class="image-not-found"
+              >
+                Image not found
+              </p>
+
+              <p
+                v-else
+                class="image-not-found"
+                style="display: none;"
+              >
+                Image not found
+              </p>
+            </div>
 
             <h3>{{ getTripTitle(booking.tripId) }}</h3>
 
@@ -167,6 +201,20 @@ function getTripTitle(tripId) {
 .cancelled-message {
   color: var(--color-text-muted);
   font-style: italic;
+}
+
+.booking-image img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.booking-image .image-not-found {
+  padding: 20px;
+  text-align: center;
+  background: var(--color-background);
+  border-radius: 8px;
 }
 
 @media (max-width: 600px) {
