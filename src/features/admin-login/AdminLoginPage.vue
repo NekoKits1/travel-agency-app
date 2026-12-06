@@ -2,12 +2,12 @@
 
 <script setup>
 import { ref } from 'vue'
-import { loginAdmin, logoutAdmin, isAdminLoggedIn } from '@/services/storage.js'
-
+import { loginAdmin, logoutAdmin, isAdminLoggedIn, resetData } from '@/services/storage.js'
 
 const username = ref('')
 const password = ref('')
 const loginError = ref('')
+const resetMessage = ref('')
 const isLoggedIn = ref(isAdminLoggedIn()) // already logged in when the page opens?
 
 function handleLogin() {
@@ -25,6 +25,12 @@ function handleLogout() {
   isLoggedIn.value = false
   username.value = ''
   password.value = ''
+}
+
+function handleReset() {
+  if (!confirm('Reset all trips and bookings to the sample data?')) return
+  resetData()
+  resetMessage.value = 'Demo data restored.'
 }
 </script>
 
@@ -47,6 +53,9 @@ function handleLogout() {
           >
         </nav>
         <button class="btn btn--secondary" type="button" @click="handleLogout">Log out</button>
+
+        <button class="btn btn--danger" type="button" @click="handleReset">Reset demo data</button>
+        <p v-if="resetMessage" class="admin-login__hint">{{ resetMessage }}</p>
       </template>
 
       <!-- Not logged in: the form -->
