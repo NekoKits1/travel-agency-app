@@ -1,4 +1,4 @@
-/* Styles partagés. Les couleurs et polices viennent uniquement de variables.css. */
+/* Shared styles. Colours and fonts come only from variables.css. */
 
 *,
 *::before,
@@ -39,7 +39,7 @@ img {
   display: block;
 }
 
-/* Mise en page */
+/* Layout */
 .container {
   width: 100%;
   max-width: var(--container-width);
@@ -63,7 +63,7 @@ img {
   border-radius: var(--radius);
 }
 
-/* Boutons */
+/* Buttons */
 .btn {
   display: inline-block;
   padding: var(--space-sm) var(--space-lg);
@@ -103,7 +103,7 @@ img {
 }
 .btn--danger:hover:not(:disabled) { background: var(--color-danger-dark); }
 
-/* Cartes */
+/* Cards */
 .card {
   background: var(--color-surface);
   border-radius: var(--radius);
@@ -111,7 +111,7 @@ img {
   overflow: hidden;
 }
 
-/* Formulaires */
+/* Forms */
 .form-field {
   display: flex;
   flex-direction: column;
@@ -145,7 +145,7 @@ img {
   font-size: var(--text-sm);
 }
 
-/* Badges de statut */
+/* Status badges */
 .status-badge {
   display: inline-block;
   padding: var(--space-xs) var(--space-md);
@@ -167,7 +167,7 @@ img {
   color: var(--status-cancelled-text);
 }
 
-/* Tableaux admin */
+/* Admin tables */
 .admin-table {
   width: 100%;
   border-collapse: collapse;
@@ -191,7 +191,7 @@ img {
   font-weight: 500;
 }
 
-/* Téléphone : les tableaux défilent au lieu de déborder */
+/* Phone: tables scroll instead of overflowing */
 @media (max-width: 768px) {
   h1 { font-size: var(--text-xl); }
   h2 { font-size: var(--text-lg); }

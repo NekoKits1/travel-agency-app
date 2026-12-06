@@ -1,5 +1,5 @@
 <script setup>
-// FooterBar.vue — pied de page affiché sur toutes les pages
+// FooterBar.vue — footer shown on every page
 const currentYear = new Date().getFullYear()
 </script>
 
@@ -7,7 +7,7 @@ const currentYear = new Date().getFullYear()
   <footer class="footer">
     <div class="container footer__inner">
       <p class="footer__brand">TravelAgency</p>
-      <p class="footer__text">Projet Web Programming · EFREI Paris · {{ currentYear }}</p>
+      <p class="footer__text">Web Programming project · EFREI Paris · {{ currentYear }}</p>
     </div>
   </footer>
 </template>

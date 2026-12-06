@@ -3,7 +3,7 @@
 import TripCard from '@/components/TripCard.vue'
 import { getTrips } from '@/services/storage.js'
 
-// 6 voyages maximum à la une, lus depuis storage.js
+// Up to 6 featured trips, read from storage.js
 const featuredTrips = getTrips().slice(0, 6)
 </script>
 
@@ -11,18 +11,20 @@ const featuredTrips = getTrips().slice(0, 6)
   <div>
     <section class="hero">
       <div class="container">
-        <h1 class="hero__title">Découvrez votre prochain voyage</h1>
-        <p class="hero__subtitle">Des escapades en ville, à la plage ou à la montagne, au meilleur prix.</p>
-        <RouterLink to="/trips" class="btn btn--primary">Voir tous les voyages</RouterLink>
+        <h1 class="hero__title">Discover your next trip</h1>
+        <p class="hero__subtitle">
+          City breaks, beach holidays and mountain escapes at the best price.
+        </p>
+        <RouterLink to="/trips" class="btn btn--primary">See all trips</RouterLink>
       </div>
     </section>
 
     <section class="container featured">
-      <h2>Voyages à la une</h2>
+      <h2>Featured trips</h2>
       <div v-if="featuredTrips.length" class="featured-trips">
         <TripCard v-for="trip in featuredTrips" :key="trip.id" :trip="trip" />
       </div>
-      <p v-else class="empty-message">Aucun voyage disponible pour le moment.</p>
+      <p v-else class="empty-message">No trips available for now.</p>
     </section>
   </div>
 </template>

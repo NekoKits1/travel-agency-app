@@ -1,5 +1,7 @@
 <script setup>
-// TripCard.vue — carte d'un voyage. Receives: trip
+// TripCard.vue — card showing one trip. Receives: trip
+import { formatPrice } from '@/utils/formatPrice.js'
+
 defineProps({
   trip: { type: Object, required: true },
 })
@@ -12,7 +14,7 @@ defineProps({
       <span class="trip-card__category">{{ trip.category }}</span>
       <h3 class="trip-card__title">{{ trip.title }}</h3>
       <p class="trip-card__place">{{ trip.destination }} · {{ trip.country }}</p>
-      <p class="trip-card__price">À partir de {{ trip.price.toLocaleString('fr-FR') }} €</p>
+      <p class="trip-card__price">From {{ formatPrice(trip.price) }}</p>
       <RouterLink :to="`/trips/${trip.id}`" class="btn btn--primary">See the trip</RouterLink>
     </div>
   </article>
@@ -22,7 +24,9 @@ defineProps({
 .trip-card {
   display: flex;
   flex-direction: column;
-  transition: box-shadow 0.2s, transform 0.2s;
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
 }
 
 .trip-card:hover {

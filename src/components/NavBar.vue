@@ -1,5 +1,5 @@
 <script setup>
-// NavBar.vue — barre de navigation affichée sur toutes les pages
+// NavBar.vue — navigation bar shown on every page
 import { ref } from 'vue'
 
 const links = [
@@ -28,7 +28,7 @@ function closeMenu() {
       <button
         class="navbar__toggle"
         type="button"
-        aria-label="Ouvrir le menu"
+        aria-label="Open the menu"
         :aria-expanded="isMenuOpen"
         @click="toggleMenu"
       >
@@ -102,7 +102,7 @@ function closeMenu() {
   cursor: pointer;
 }
 
-/* Téléphone : le menu devient un bouton qui déroule les liens */
+/* Phone: the links collapse behind a menu button */
 @media (max-width: 768px) {
   .navbar__toggle {
     display: block;
