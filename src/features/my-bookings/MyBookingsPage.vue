@@ -1,19 +1,22 @@
-
 <script setup>
+// MyBookingsPage.vue — Amine (issue #9) · checked by Nancy
 import { ref } from 'vue'
 import {
   getBookingsByEmail,
   getTripById,
   updateBookingStatus,
-  BOOKING_STATUS
+  BOOKING_STATUS,
 } from '@/services/storage.js'
+import { formatPrice } from '@/utils/formatPrice.js'
 
 // Variables
 const searchEmail = ref('')
 const myBookings = ref([])
+const hasSearched = ref(false) // true once Search has been clicked
 
 // Search bookings
 function findMyBookings() {
+  hasSearched.value = true
   myBookings.value = getBookingsByEmail(searchEmail.value)
 }
 
@@ -39,13 +42,11 @@ function getTripImage(tripId) {
 <template>
   <div class="page">
     <div class="container">
-
       <h1 class="page__title">My bookings</h1>
 
       <!-- Search form -->
       <div class="card search-card">
         <form @submit.prevent="findMyBookings">
-
           <div class="form-field">
             <label for="email">Enter your email:</label>
 
@@ -58,52 +59,33 @@ function getTripImage(tripId) {
             />
           </div>
 
-          <button type="submit" class="btn btn--primary">
-            Search
-          </button>
-
+          <button type="submit" class="btn btn--primary">Search</button>
         </form>
       </div>
 
       <!-- Booking results -->
       <div v-if="myBookings.length > 0">
-
         <h2 class="section-title">My reservations</h2>
 
         <div class="bookings-list">
-
-          <div
-            v-for="booking in myBookings"
-            :key="booking.id"
-            class="card booking-card"
-          >
-
+          <div v-for="booking in myBookings" :key="booking.id" class="card booking-card">
             <!-- Trip image -->
             <div class="booking-image">
               <img
                 v-if="getTripImage(booking.tripId)"
                 :src="getTripImage(booking.tripId)"
                 :alt="getTripTitle(booking.tripId)"
-                @error="(event) => {
-                  event.target.style.display = 'none'
-                  event.target.nextElementSibling.style.display = 'block'
-                }"
+                @error="
+                  (event) => {
+                    event.target.style.display = 'none'
+                    event.target.nextElementSibling.style.display = 'block'
+                  }
+                "
               />
 
-              <p
-                v-if="!getTripImage(booking.tripId)"
-                class="image-not-found"
-              >
-                Image not found
-              </p>
+              <p v-if="!getTripImage(booking.tripId)" class="image-not-found">Image not found</p>
 
-              <p
-                v-else
-                class="image-not-found"
-                style="display: none;"
-              >
-                Image not found
-              </p>
+              <p v-else class="image-not-found" style="display: none">Image not found</p>
             </div>
 
             <h3>{{ getTripTitle(booking.tripId) }}</h3>
@@ -120,18 +102,13 @@ function getTripImage(tripId) {
 
             <p>
               <strong>Total price:</strong>
-              {{ booking.totalPrice }} €
+              {{ formatPrice(booking.totalPrice) }}
             </p>
 
             <p>
               <strong>Status:</strong>
 
-              <span
-                :class="[
-                  'status-badge',
-                  `status-badge--${booking.status}`
-                ]"
-              >
+              <span :class="['status-badge', `status-badge--${booking.status}`]">
                 {{ booking.status }}
               </span>
             </p>
@@ -144,20 +121,13 @@ function getTripImage(tripId) {
               Cancel booking
             </button>
 
-            <p v-else class="cancelled-message">
-              This booking has been cancelled.
-            </p>
-
+            <p v-else class="cancelled-message">This booking has been cancelled.</p>
           </div>
-
         </div>
       </div>
 
       <!-- No results -->
-      <div v-else-if="searchEmail" class="empty-message">
-        No bookings found for this email.
-      </div>
-
+      <div v-else-if="hasSearched" class="empty-message">No bookings found for this email.</div>
     </div>
   </div>
 </template>

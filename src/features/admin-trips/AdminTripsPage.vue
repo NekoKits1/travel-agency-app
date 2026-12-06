@@ -1,12 +1,7 @@
-
 <script setup>
 import { ref } from 'vue'
 
-import {
-  getTrips,
-  saveTrip,
-  deleteTrip
-} from '@/services/storage.js'
+import { getTrips, saveTrip, deleteTrip } from '@/services/storage.js'
 
 // Variables
 const trips = ref(getTrips())
@@ -25,7 +20,7 @@ const tripForm = ref({
   endDate: '',
   placesAvailable: 1,
   image: '',
-  description: ''
+  description: '',
 })
 
 // Open the form to create a trip
@@ -43,7 +38,7 @@ function openCreateForm() {
     endDate: '',
     placesAvailable: 1,
     image: '',
-    description: ''
+    description: '',
   }
 
   isFormOpen.value = true
@@ -57,7 +52,7 @@ function openEditForm(trip) {
 
   window.scrollTo({
     top: 0,
-    behavior: 'smooth'
+    behavior: 'smooth',
   })
 }
 
@@ -73,7 +68,7 @@ function submitTripForm() {
 
 // Delete a trip
 function removeTrip(id) {
-  if (!confirm('Are you sure to detele this trip ?')) return
+  if (!confirm('Are you sure you want to delete this trip?')) return
 
   deleteTrip(id)
   trips.value = getTrips()
@@ -83,73 +78,42 @@ function removeTrip(id) {
 <template>
   <div class="page">
     <div class="container">
-
       <!-- Page title -->
       <div class="page-header">
         <h1 class="page__title">Manage trips</h1>
 
-        <button
-          class="btn btn--primary"
-          @click="openCreateForm"
-        >
-          + Add a trip
-        </button>
+        <button class="btn btn--primary" @click="openCreateForm">+ Add a trip</button>
       </div>
 
       <!-- Trip form -->
       <div v-if="isFormOpen" class="card trip-form-card">
-
         <h2>{{ isEditing ? 'Edit trip' : 'Create a trip' }}</h2>
 
         <form @submit.prevent="submitTripForm">
-
           <div class="form-grid">
-
             <div class="form-field">
               <label for="title">Title:</label>
-              <input
-                id="title"
-                v-model="tripForm.title"
-                required
-              />
+              <input id="title" v-model="tripForm.title" required />
             </div>
 
             <div class="form-field">
               <label for="destination">Destination:</label>
-              <input
-                id="destination"
-                v-model="tripForm.destination"
-                required
-              />
+              <input id="destination" v-model="tripForm.destination" required />
             </div>
 
             <div class="form-field">
               <label for="country">Country:</label>
-              <input
-                id="country"
-                v-model="tripForm.country"
-                required
-              />
+              <input id="country" v-model="tripForm.country" required />
             </div>
 
             <div class="form-field">
               <label for="category">Category:</label>
-              <input
-                id="category"
-                v-model="tripForm.category"
-                required
-              />
+              <input id="category" v-model="tripForm.category" required />
             </div>
 
             <div class="form-field">
               <label for="price">Price (€):</label>
-              <input
-                id="price"
-                v-model.number="tripForm.price"
-                type="number"
-                min="0"
-                required
-              />
+              <input id="price" v-model.number="tripForm.price" type="number" min="0" required />
             </div>
 
             <div class="form-field">
@@ -165,22 +129,12 @@ function removeTrip(id) {
 
             <div class="form-field">
               <label for="startDate">Start date:</label>
-              <input
-                id="startDate"
-                v-model="tripForm.startDate"
-                type="date"
-                required
-              />
+              <input id="startDate" v-model="tripForm.startDate" type="date" required />
             </div>
 
             <div class="form-field">
               <label for="endDate">End date:</label>
-              <input
-                id="endDate"
-                v-model="tripForm.endDate"
-                type="date"
-                required
-              />
+              <input id="endDate" v-model="tripForm.endDate" type="date" required />
             </div>
 
             <div class="form-field">
@@ -196,23 +150,13 @@ function removeTrip(id) {
 
             <div class="form-field">
               <label for="image">Image URL:</label>
-              <input
-                id="image"
-                v-model="tripForm.image"
-                type="text"
-              />
+              <input id="image" v-model="tripForm.image" type="text" />
             </div>
-
           </div>
 
           <div class="form-field">
             <label for="description">Description:</label>
-            <textarea
-              id="description"
-              v-model="tripForm.description"
-              rows="4"
-              required
-            ></textarea>
+            <textarea id="description" v-model="tripForm.description" rows="4" required></textarea>
           </div>
 
           <div class="form-actions">
@@ -220,40 +164,22 @@ function removeTrip(id) {
               {{ isEditing ? 'Save changes' : 'Create trip' }}
             </button>
 
-            <button
-              type="button"
-              class="btn btn--secondary"
-              @click="isFormOpen = false"
-            >
+            <button type="button" class="btn btn--secondary" @click="isFormOpen = false">
               Cancel
             </button>
           </div>
-
         </form>
       </div>
 
       <!-- Trips list -->
       <div v-if="trips.length > 0">
-
         <h2 class="section-title">Existing trips</h2>
 
         <div class="trips-grid">
-
-          <div
-            v-for="trip in trips"
-            :key="trip.id"
-            class="card trip-card"
-          >
-
-            <img
-              v-if="trip.image"
-              :src="trip.image"
-              :alt="trip.title"
-              class="trip-image"
-            />
+          <div v-for="trip in trips" :key="trip.id" class="card trip-card">
+            <img v-if="trip.image" :src="trip.image" :alt="trip.title" class="trip-image" />
 
             <div class="trip-content">
-
               <h3>{{ trip.title }}</h3>
 
               <p>
@@ -282,33 +208,16 @@ function removeTrip(id) {
               </p>
 
               <div class="trip-actions">
+                <button class="btn btn--secondary" @click="openEditForm(trip)">Edit</button>
 
-                <button
-                  class="btn btn--secondary"
-                  @click="openEditForm(trip)"
-                >
-                  Edit
-                </button>
-
-                <button
-                  class="btn btn--danger"
-                  @click="removeTrip(trip.id)"
-                >
-                  Delete
-                </button>
-
+                <button class="btn btn--danger" @click="removeTrip(trip.id)">Delete</button>
               </div>
-
             </div>
           </div>
-
         </div>
       </div>
 
-      <div v-else class="empty-message">
-        No trips available.
-      </div>
-
+      <div v-else class="empty-message">No trips available.</div>
     </div>
   </div>
 </template>
