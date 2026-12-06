@@ -2,6 +2,7 @@
 import { ref, computed } from 'vue'
 import { CATEGORIES, getTrips } from '@/services/storage.js'
 import TripCard from '@/components/TripCard.vue'
+import { formatPrice } from '@/utils/formatPrice.js'
 
 const trips = ref(getTrips())
 const searchText = ref('')
@@ -34,9 +35,9 @@ const filteredTrips = computed(() => {
 
 const activeFilters = computed(() => {
   const filters = []
-  if (selectedCategory.value) filters.push(`Catégorie : ${selectedCategory.value}`)
+  if (selectedCategory.value) filters.push(`Category: ${selectedCategory.value}`)
   if (maxPrice.value !== '') {
-    filters.push(`Prix maximum : ${Number(maxPrice.value).toLocaleString('fr-FR')} €`)
+    filters.push(`Maximum price: ${formatPrice(Number(maxPrice.value))}`)
   }
   return filters
 })
@@ -51,47 +52,47 @@ function resetFilters() {
 
 <template>
   <section class="container catalogue">
-    <h1>Catalogue des voyages</h1>
+    <h1>Trip catalogue</h1>
     <div class="catalogue__filters">
       <div class="form-field">
-        <label for="trip-search">Rechercher un voyage</label>
+        <label for="trip-search">Search a trip</label>
         <input
           id="trip-search"
           v-model="searchText"
           type="search"
-          placeholder="Destination, pays..."
+          placeholder="Destination, country..."
         />
       </div>
       <div class="form-field">
-        <label for="trip-category">Catégorie</label>
+        <label for="trip-category">Category</label>
         <select id="trip-category" v-model="selectedCategory">
-          <option value="">Toutes les catégories</option>
+          <option value="">All categories</option>
           <option v-for="category in CATEGORIES" :key="category" :value="category">
             {{ category }}
           </option>
         </select>
       </div>
       <div class="form-field">
-        <label for="trip-max-price">Prix maximum (€)</label>
+        <label for="trip-max-price">Maximum price (€)</label>
         <input
           id="trip-max-price"
           v-model="maxPrice"
           type="number"
           min="0"
-          placeholder="Sans limite"
+          placeholder="No limit"
         />
       </div>
       <div class="form-field">
-        <label for="trip-sort">Trier par</label>
+        <label for="trip-sort">Sort by</label>
         <select id="trip-sort" v-model="sortBy">
-          <option value="">Ordre par défaut</option>
-          <option value="price-asc">Prix croissant</option>
-          <option value="price-desc">Prix décroissant</option>
-          <option value="destination">Destination (A à Z)</option>
+          <option value="">Default order</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="destination">Destination (A to Z)</option>
         </select>
       </div>
       <button class="btn btn--secondary catalogue__reset" type="button" @click="resetFilters">
-        Réinitialiser
+        Reset filters
       </button>
     </div>
 
@@ -100,11 +101,7 @@ function resetFilters() {
     </div>
     <div v-else class="empty-message">
       <p>
-        {{
-          trips.length
-            ? 'Aucun voyage ne correspond à vos critères.'
-            : 'Aucun voyage disponible pour le moment.'
-        }}
+        {{ trips.length ? 'No trip matches your search.' : 'No trips available for now.' }}
       </p>
       <ul v-if="activeFilters.length" class="catalogue__active-filters">
         <li v-for="filter in activeFilters" :key="filter">{{ filter }}</li>

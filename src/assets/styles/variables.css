@@ -1,10 +1,10 @@
-/* Charte graphique : Sunset (chaleureux, vivant, aventureux)
-   Seul fichier où les couleurs et polices sont définies. */
+/* Graphic charter: Sunset (warm, lively, adventurous)
+   The only file where colours and fonts are defined. */
 
 @import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
 :root {
-  /* Couleurs */
+  /* Colours */
   --color-primary: #e4572e;
   --color-primary-dark: #c4431f;
   --color-accent: #f3a712;
@@ -21,7 +21,7 @@
   --color-danger: #b3261e;
   --color-danger-dark: #8c1d18;
 
-  /* Statuts des réservations */
+  /* Booking statuses */
   --status-pending-bg: #faeeda;
   --status-pending-text: #633806;
   --status-confirmed-bg: #eaf3de;
@@ -29,18 +29,18 @@
   --status-cancelled-bg: #fcebeb;
   --status-cancelled-text: #791f1f;
 
-  /* Polices */
+  /* Fonts */
   --font-title: 'Playfair Display', Georgia, serif;
   --font-body: 'Lato', system-ui, sans-serif;
 
-  /* Tailles de texte */
+  /* Text sizes */
   --text-sm: 0.875rem;
   --text-md: 1rem;
   --text-lg: 1.25rem;
   --text-xl: 1.75rem;
   --text-2xl: 2.5rem;
 
-  /* Espacements */
+  /* Spacing */
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
   --space-md: 1rem;
@@ -48,13 +48,13 @@
   --space-xl: 2.5rem;
   --space-2xl: 4rem;
 
-  /* Forme */
+  /* Shape */
   --radius: 8px;
   --radius-sm: 6px;
   --shadow: 0 2px 8px rgba(41, 51, 92, 0.1);
   --shadow-hover: 0 6px 18px rgba(41, 51, 92, 0.18);
 
-  /* Mise en page */
+  /* Layout */
   --container-width: 1120px;
   --navbar-height: 64px;
 }

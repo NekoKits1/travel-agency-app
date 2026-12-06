@@ -16,14 +16,14 @@ const pendingCount = computed(() => countByStatus(BOOKING_STATUS.PENDING))
 const confirmedCount = computed(() => countByStatus(BOOKING_STATUS.CONFIRMED))
 const cancelledCount = computed(() => countByStatus(BOOKING_STATUS.CANCELLED))
 
-// Revenu = somme des prix des réservations confirmées uniquement
+// Revenue = sum of the prices of confirmed bookings only
 const totalRevenue = computed(() =>
   bookings
     .filter((booking) => booking.status === BOOKING_STATUS.CONFIRMED)
     .reduce((sum, booking) => sum + booking.totalPrice, 0),
 )
 
-// Réservations (hors annulées) par destination, ex. { Lisbon: 1, Chamonix: 2 }
+// Bookings (not cancelled) per destination, e.g. { Lisbon: 1, Chamonix: 2 }
 const bookingsByDestination = computed(() => {
   const result = {}
   for (const booking of bookings) {
@@ -47,7 +47,7 @@ const topDestination = computed(() => {
   <div class="container page dashboard">
     <h1 class="page__title">Dashboard</h1>
 
-    <p v-if="totalBookings === 0" class="empty-message">Aucune réservation pour le moment.</p>
+    <p v-if="totalBookings === 0" class="empty-message">No bookings yet.</p>
 
     <div v-else class="dashboard__stats">
       <article class="stat-card">
