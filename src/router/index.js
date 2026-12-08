@@ -50,6 +50,9 @@ const router = createRouter({
       name: 'admin-dashboard',
       component: () => import('@/features/admin-dashboard/AdminDashboardPage.vue'),
     },
+
+    // Any other URL (a typo, an old link) goes back to the home page instead of a blank page
+    { path: '/:pathMatch(.*)*', redirect: { name: 'home' } },
   ],
 })
 
